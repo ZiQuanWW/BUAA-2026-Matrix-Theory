@@ -49,6 +49,7 @@ window.createClassroom = function ({
     return `<div class="mc-index"><header class="mc-heading"><div><h1>动画课堂</h1>
       <p>四章 27 节课，另有 3 节预备知识。每段都能逐步回看，随时停下来验算。</p></div>
       ${A(path(next), I('Play', 17) + (last ? '继续 ' + next.sec : '从 1.1 开始'), 'btn primary')}</header>
+      ${A('film',I('Presentation',19)+' 逐点精讲　·　312 个知识点，288 道例题 '+I('ArrowRight',17),'ff-last')}
       <div class="mc-overview">${order
         .map((ch) => {
           const list = LS.filter((l) => l.ch === ch);
@@ -119,20 +120,20 @@ window.createClassroom = function ({
         ? `<section><h3>${label} <small>${units.length}</small></h3>${units
             .map(
               (u) => `<details class="mc-unit"><summary>${M(u.title)}</summary>
-        <div class="mc-breakdown">${u.body.map((b, i) => `<div data-line ${i ? 'hidden' : ''}>${P(b)}</div>`).join('')}
+        <div class="mc-breakdown">${A('film/' + (u.id === 'method' ? 'method' + l.id : u.id),I('PlayCircle',16)+'分步动画','ff-link')}${u.body.map((b, i) => `<div data-line ${i ? 'hidden' : ''}>${P(b)}</div>`).join('')}
           <div data-line hidden class="mc-follow">${P(u.check)}${u.response ? P(u.response) : ''}</div>
           <div class="actions"><button type="button" data-mc="line" class="btn small">${I('ArrowRight', 15)}下一步　1 / ${u.body.length + 1}</button><button type="button" class="textlink" data-mc="lines">全部展开</button>
           ${A(unitLink(u), '在原文中复习 ' + I('ArrowRight', 14), 'textlink')}</div></div></details>`,
             )
             .join('')}</section>`
         : '';
-    return `<article class="mc-class ch${s.ch}">${lessonHeader}${tabs}${player}${nav}${predict(l)}
+    return `<article class="mc-class ch${s.ch}">${lessonHeader}${tabs}${player}${nav}${A('film/'+l.sec,I('Presentation',17)+' 逐个学习本节知识点与例题 '+I('ArrowRight',16),'ff-last')}${predict(l)}
       <div class="mc-lower" id="mc-study">
         <div class="mc-toolrow"><nav aria-label="课后学习">${['考点精讲', '知识与例题', '随堂自测', '关联真题'].map((t, i) => `<button type="button" data-mc-tab="${i}" aria-pressed="${i === 0}">${t}<small>${['', parts.length + 1, 4, related.length][i]}</small></button>`).join('')}</nav>
           <div>${A('lab/' + l.lab, I('FlaskConical', 16) + '动手实验', 'textlink')}${A('lesson/' + l.id, I('BookOpen', 16) + '读完整讲义', 'textlink')}</div></div>
         <div class="mc-pane" data-pane="0"><h2>${M(l.focus.title)}</h2>${P(l.focus.tip)}
           <div class="mc-key"><b>${I('TriangleAlert', 16)}容易失分</b>${P(l.id === '306' ? l.risk.slice(l.risk.indexOf('薄')) : l.risk)}</div>
-          <section class="mc-problem"><div class="eyetag">考法练习 · 自编</div>${P(l.focus.stem)}<div id="mc-work"></div>
+          <section class="mc-problem"><div class="eyetag">考法练习 · 自编</div>${A('film/examway'+l.id,I('PlayCircle',16)+'看这题的动画','ff-link')}${P(l.focus.stem)}<div id="mc-work"></div>
           <div class="actions"><button type="button" class="btn small" data-mc="reveal">${I('ListOrdered', 16)}看第一步</button><button type="button" class="textlink" data-mc="all">展开全部解答</button></div></section>
           <div class="mc-solved">${l.focus.skills.map((x) => `<div>${I('Check', 15)}<span>${M(x)}</span></div>`).join('')}</div></div>
         <div class="mc-pane" data-pane="1" hidden><h2>${M(l.why)}</h2>${P(l.feel)}<div class="keymath">${tex(l.formula.slice(1, -1), true)}</div>${l.expl.map(P).join('')}

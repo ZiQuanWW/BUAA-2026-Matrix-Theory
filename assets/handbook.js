@@ -50,14 +50,14 @@ function mod(title,body,cls='',sub=''){
 }
 function closeMod(){if($('#modal').open)$('#modal').close()}
 function logo(){return `<svg viewBox="0 0 40 40" class="brandmark" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#345be5"/><g stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M13 9H9V31H13M27 9H31V31H27"/></g><g fill="white"><rect x="14" y="14" width="5" height="5" rx=".9"/><rect x="21" y="21" width="5" height="5" rx=".9"/><rect x="21" y="14" width="5" height="5" rx=".9" opacity=".5"/><rect x="14" y="21" width="5" height="5" rx=".9" opacity=".5"/></g></svg>`}
-const navNames={class:'动画课堂',home:'学习总览',map:'知识图谱',lab:'互动实验',chapter:'章节学习',lesson:'章节学习',quiz:'随堂自测',train:'随堂自测',practice:'随堂自测',exam:'历年真题',paper:'历年真题',examq:'历年真题',saved:'错题与收藏',library:'资料库',progress:'学习记录',scope:'考点清单',recall:'闭卷回忆',formula:'公式与方法',case:'贯穿例题'};
+const navNames={film:'逐点精讲',class:'动画课堂',home:'学习总览',map:'知识图谱',lab:'互动实验',chapter:'章节学习',lesson:'章节学习',quiz:'随堂自测',train:'随堂自测',practice:'随堂自测',exam:'历年真题',paper:'历年真题',examq:'历年真题',saved:'错题与收藏',library:'资料库',progress:'学习记录',scope:'考点清单',recall:'闭卷回忆',formula:'公式与方法',case:'贯穿例题'};
 function side(){
  let active=navNames[route]||'学习总览',chapter=route==='lesson'?ls(args[0])?.ch:route==='chapter'?+args[0]:null;
  const item=(to,ic,title,count='')=>A(to,I(ic,19)+`<span>${title}</span>${count?`<small>${count}</small>`:''}`,'navlink '+(active===title?'active':''),active===title?'aria-current="page"':'')
  let n=nRead(),total=LS.length;
  $('#sidebar').innerHTML=`<div class="brandrow">${A('home',logo()+'<b>矩阵理论</b>','brand')}${iconBtn('menu','X','收起菜单','','menu')}</div>
  <nav aria-label="课程导航">
- <div class="navgroup">${item('home','LayoutDashboard','学习总览')}${item('class','PlayCircle','动画课堂')}${item('map','Network','知识图谱')}${item('lab','FlaskConical','互动实验')}</div>
+ <div class="navgroup">${item('home','LayoutDashboard','学习总览')}${item('class','PlayCircle','动画课堂')}${item('film','Presentation','逐点精讲',600)}${item('map','Network','知识图谱')}${item('lab','FlaskConical','互动实验')}</div>
  <div class="navgroup"><h3>章节学习</h3>${CH.map(c=>A('chapter/'+c.id,`<i>${c.id?num(c.id):I('BookOpen',16)}</i><span>${c.name}</span>${nRead(c.id)===byCh(c.id).length?I('Check',14):''}`,'navlink chlink ch'+c.id+(chapter===c.id?' active':''),chapter===c.id?'aria-current="page"':'')).join('')}</div>
  <div class="navgroup"><h3>复习与检测</h3>${item('scope','ClipboardCheck','考点清单')}${item('formula','SquareFunction','公式与方法')}${item('recall','PanelsTopLeft','闭卷回忆')}${item('quiz','ListChecks','随堂自测')}${item('exam','ScrollText','历年真题')}${item('saved','Bookmark','错题与收藏',wrongIds().length)}${item('library','LibraryBig','资料库')}</div>
  </nav><footer>${A('progress',`<div class="spread"><b>${I('ChartNoAxesColumn',17)}学习记录</b><span>${pct(n,total)}%</span></div>${bar(n,total)}<div class="caption">已读 ${n} / ${total} 节</div>`,'sideprogress'+(route==='progress'?' active':''))}</footer>`
@@ -86,7 +86,7 @@ function home(){
  <div class="hero-copy"><div class="eyetag"><span class="line"></span>北航矩阵理论与应用 Ⅰ　·　2026 年课程复习</div>
  <h1>从线性空间<br class="tight">到矩阵函数</h1>
  <p>跟着动画看向量如何移动、空间怎样变形，再动手推导，用真题检验。</p>
- <div class="actions">${A(resumeStudy(next),I(resume?'BookOpenCheck':'BookOpen',18)+(resume?'继续学习':'开始第一章'),'btn primary')}${A('class',I('PlayCircle',18)+'动画课堂','btn light')}</div>${resume?`<small class="resumenote">${S.last===next.id?'接着读':'下一节'} · ${next.title}</small>`:''}</div>
+ <div class="actions">${A(resumeStudy(next),I(resume?'BookOpenCheck':'BookOpen',18)+(resume?'继续学习':'开始第一章'),'btn primary')}${A('class',I('PlayCircle',18)+'动画课堂','btn light')}${A('film',I('Presentation',18)+'逐点精讲','btn light')}</div>${resume?`<small class="resumenote">${S.last===next.id?'接着读':'下一节'} · ${next.title}</small>`:''}</div>
  <div class="hero-art" id="heroArt">${coverArt()}</div></section>
  ${section('章节路线',A('map',I('Network',17)+'查看知识图谱','textlink'))}
  <div class="chapcards">${CH.slice(1).map(chapterCard).join('')}</div>
@@ -102,7 +102,7 @@ function chapterCard(c){
  <div class="chapcopy"><h3>${c.name}</h3><p>${c.desc}</p><div class="spread"><small>${arr.length} 节 · ${UNIT.filter(u=>u.ch===c.id&&!u.example).length} 个知识点</small><small>已读 ${read}/${arr.length}</small></div>${bar(read,arr.length)}</div>`,'chapter-card ch'+c.id)
 }
 function render(keep=false){
- classroom.leave();
+ classroom.leave();films.leave();
  const old=window.scrollY;
  clearInterval(clockId);closeMod();document.body.classList.remove('show-nav')
  try{[route,...args]=nowPath().split('/')}catch{route='home';args=[]}
@@ -112,6 +112,7 @@ function render(keep=false){
  try{
  switch(route){
  case 'home':html=home();break;
+ case 'film':html=films.page(args[0]);break;
  case 'class':html=classroom.page(args[0],args[1]);break;
  case 'chapter':html=chapterPage(+args[0]);break;
  case 'lesson':html=lessonPage(args[0]);break;
@@ -137,6 +138,7 @@ function render(keep=false){
  let pageTitle=route==='lesson'?ls(args[0]).title:route==='chapter'?CH[args[0]].name:navNames[route];
  document.title=pageTitle+' · 矩阵理论';
  $('#content').innerHTML=html;$('#content').className='page-'+route;
+ if(route==='film')films.mount();
  if(route==='class'){classroom.mount();const title=$('#content h1');if(title)document.title=title.textContent+' · 动画课堂 · 矩阵理论'}
  if($('#mixRange'))updateStoryArt()
  if($('#recCh'))recFilter();
@@ -1514,6 +1516,7 @@ let searchPool=null;
 function buildSearch(){
  let pool=[];
  const addEntry=(type,title,sub,to,extra='')=>pool.push({type,title,sub,to,base:normStr(title),keywords:normStr([title,sub,extra].join(' '))})
+ STUDY.forEach(u=>addEntry('逐点精讲',u.title,ls(u.lid).sec+' · '+u.ref+' · '+(u.example?'例题动画':'知识点动画'),'film/'+u.id,window.MATRIX_FILMS[u.id][0]+' 动画 '+u.ref))
  LS.forEach(l=>addEntry('动画课',l.sec+' '+l.title,CH[l.ch].name+' · 分步动画与考点练习',classroom.path(l),'动画课堂 '+CH[l.ch].secs[l.sec.split('.')[1]-1]+' '+l.tags+' '+window.MATRIX_TALKS[l.id].map(s=>s.title).join(' ')))
  LS.forEach(l=>addEntry('小节',l.title,l.sec+' · '+CH[l.ch].name,'lesson/'+l.id,[l.tags,l.why,l.feel,l.entry.stem,l.entry.why,l.formula,...l.expl,l.ex,l.risk].join(' ')))
  STORY.forEach(s=>addEntry('串讲',s.title,chName(s.ch)+' · 两杯水的 30 个问题','case/mix/'+s.ch+'/'+s.id,[...s.body,s.stem,s.solution].join(' ')))
@@ -1968,7 +1971,7 @@ function unitArticle(u){
  let notes=refs.length&&!u.ref.startsWith('笔记例')?`<small class="dualsource">笔记 ${refs.map(n=>n.ref).join('、')}</small>`:''
  let sectionEnd=`<div class="unitCheck">${I('Lightbulb',18)}<div>${P(u.check)}${u.response?foldAnswer('核对追问的答案',P(u.response),'CircleHelp','response'):''}</div></div>`
  return `<section class="teach-unit ${u.example?'worked-unit':'knowledge-unit'}" id="${u.id}" data-readstop>
- <div class="unit-meta"><span>${I(u.example?'PenLine':'BookOpen',15)}${pname}</span>${notes}${saveBtn(u.id)}</div>
+ <div class="unit-meta"><span>${I(u.example?'PenLine':'BookOpen',15)}${pname}</span>${notes}${films.entry(u.id)}${saveBtn(u.id)}</div>
  <h2>${M(u.title)}</h2>
  ${u.example?P(u.body[0])+workout(u.body.slice(1),sectionEnd):paras(u.body)+sectionEnd}
  <div class="unit-bottom">${levelControls(u)}${workLink('concept','回到本节路线','backUnit')}</div></section>`
@@ -2020,10 +2023,10 @@ function lessonPage(id){
  <section class="card reader" id="recap" data-readstop><h2>${I('SquareFunction',21)}把本节串起来</h2><div class="keymath">${form(l)}</div>${paras(l.expl)}
  ${labUnit}${['310','311','313'].includes(l.id)?A('case/power',I('Route',17)+'同一个矩阵，比较三种求幂方法','textlink triplelink'):''}</section>
  <section class="card reader" id="method" data-readstop><h2>${I('ListOrdered',21)}解题方法</h2>${steps(l.how)}
- <div class="worked"><div class="eyetag">随堂例题</div>${P(l.ex)}${workout(l.solution)}${quickLevel('method',l)}</div>
+ <div class="worked"><div class="eyetag">随堂例题</div>${films.entry('method'+l.id,'看这题的动画')}${P(l.ex)}${workout(l.solution)}${quickLevel('method',l)}</div>
  <div class="callout caution">${I('TriangleAlert',19)}<div><b>容易出错的地方</b>${P(l.risk)}</div></div></section>
  <section class="card reader" id="examway" data-readstop><h2>${I('Target',21)}考点拆解</h2>
- ${focus?`<h3>${M(focus.title)}</h3>${P(focus.tip)}${realLinks}<div class="worked"><div class="eyetag">考法练习 · 自编</div>${P(focus.stem)}${workout(focus.steps)}${quickLevel('examway',l)}</div>`:realLinks}</section>
+ ${focus?`<h3>${M(focus.title)}</h3>${P(focus.tip)}${realLinks}<div class="worked"><div class="eyetag">考法练习 · 自编</div>${films.entry('examway'+l.id,'看这题的动画')}${P(focus.stem)}${workout(focus.steps)}${quickLevel('examway',l)}</div>`:realLinks}</section>
  <section class="card reader" id="check" data-readstop><div class="spread"><h2>${I('CircleCheckBig',21)}随堂自测</h2><small id="lessonScore">${lessonScore(l)}</small></div>
  ${l.tests.map((q,i)=>`<div class="checkitem" id="q${q.id}">${microQuestion(q,i)}</div>`).join('')}
  ${variant?`<div class="spread varlesson"><small>把这个方法用在另一组数上</small>${A('train/'+variant.id,I('Dices',17)+'变式计算 · '+variant.title,'btn small')}</div>`:''}
@@ -2071,7 +2074,7 @@ function scopeFilter(key,button){
  for(let el of $$('[data-act="scopeFilter"]')){el.classList.toggle('active',el===button);el.setAttribute('aria-pressed',String(el===button))}
  filterScope()
 }
-const scopeUnit=u=>A(unitLink(u),`<i data-statusunit="${u.id}">${levelTag(u)}</i>${M(u.anchor==='method'?'随堂例题':u.title)}`,'sc-unit')
+const scopeUnit=u=>`<span class='ff-pair'>${A(unitLink(u),`<i data-statusunit="${u.id}">${levelTag(u)}</i>${M(u.anchor==='method'?'随堂例题':u.title)}`,'sc-unit')}${films.entry(u.id,'动画')}</span>`
 function filterScope(){
  let node=$('#scopelist');if(!node)return;
  const c=node.dataset.ch,words=$('#scopeText').value.trim().split(/\s+/).map(normStr).filter(Boolean)
@@ -2209,7 +2212,7 @@ function recPlay(s){
  <div id="recSolution" ${s.open?'':'hidden'}>
  <h2>${M(u.title)}</h2>${ans}
  <div class="rec-rules"><b>给自己把关</b>${u.example?'是否独立列出了正确条件，算到结论，并能验算？':'能否不用原文说出前提、关键推理和结论？有没有遗漏适用范围？'}</div>
- <div class="actions rec-bottom">${B('recGrade',I('RotateCcw',17)+'还要再练','btn','-1')}${B('recGrade',I('CheckCheck',17)+(s.index===n-1?'掌握并看结果':'掌握，下一条'),'btn primary','1')}${A(unitLink(u),'读完整小节','textlink')}</div>
+ <div class="actions rec-bottom">${B('recGrade',I('RotateCcw',17)+'还要再练','btn','-1')}${B('recGrade',I('CheckCheck',17)+(s.index===n-1?'掌握并看结果':'掌握，下一条'),'btn primary','1')}${films.entry(u.id)}${A(unitLink(u),'读完整小节','textlink')}</div>
  </div></section><p class="helpnote">自评会同步到考点清单。回到「闭卷回忆」可以从当前进度继续。</p></section>`
 }
 function recResults(s){
@@ -2294,7 +2297,7 @@ function act(a,v,b,e){
   case 'note':scrollToId('lesson-note',true);return;
   case 'scroll':scrollToId(v);return;
   case 'learnJump':jumpLearn(v);return;
-  case 'qRead':{let q=qBy(v);if(q&&route==='class'){goto(reviewPath(q,'class'));return}if(q){questionAnchor(q,'lesson');jumpLearn(q.target)}return}
+  case 'qRead':{let q=qBy(v);if(q&&route==='film'){goto('lesson/'+q.lesson+'/'+q.target);return}if(q&&route==='class'){goto(reviewPath(q,'class'));return}if(q){questionAnchor(q,'lesson');jumpLearn(q.target)}return}
   case 'qBack':{let q=qBy(v);if(q){$$('.reading-return').forEach(n=>n.remove());jumpLearn('q'+q.id)}return}
   case 'master':changeMaster(v,b);return;
   case 'holdWork':holdWork(b);return;
@@ -2406,5 +2409,7 @@ function publicExtras(){
 
 const classFrame=window.createMatrixBoard({LabDefs,labDefaults,plot,artLab,labBox,labTable,add,mul,arrow,line,txt,dot,poly,plane,range,sample,dash,dim,ink,blue,aqua,orange,lilac,quiet,round,turn,trig,deg,textAt});
 const classroom=window.createClassroom({LS,CH,EX,frame:classFrame,I,A,M,P,tex,esc,unitFor,unitLink,steps,examInside,microQuestion,lessonScore,getState:()=>S,save,fitMath});
+const fig=window.createFilmFigures({svg,add,mul,line,dot,path,poly,txt,sample,dash,dim,blue,aqua,orange,lilac,ink,arrow});
+const films=window.createUnitFilms({LS,CH,I,A,M,P,tex,esc,assessFor,unitLink,saveBtn,levelControls,normStr,save,getState:()=>S,fig,microQuestion,lessonScore});
 boot();
 })();

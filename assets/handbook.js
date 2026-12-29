@@ -50,14 +50,14 @@ function mod(title,body,cls='',sub=''){
 }
 function closeMod(){if($('#modal').open)$('#modal').close()}
 function logo(){return `<svg viewBox="0 0 40 40" class="brandmark" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#345be5"/><g stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M13 9H9V31H13M27 9H31V31H27"/></g><g fill="white"><rect x="14" y="14" width="5" height="5" rx=".9"/><rect x="21" y="21" width="5" height="5" rx=".9"/><rect x="21" y="14" width="5" height="5" rx=".9" opacity=".5"/><rect x="14" y="21" width="5" height="5" rx=".9" opacity=".5"/></g></svg>`}
-const navNames={home:'学习总览',map:'知识图谱',lab:'互动实验',chapter:'章节学习',lesson:'章节学习',quiz:'随堂自测',train:'随堂自测',practice:'随堂自测',exam:'历年真题',paper:'历年真题',examq:'历年真题',saved:'错题与收藏',library:'资料库',progress:'学习记录',scope:'考点清单',recall:'闭卷回忆',formula:'公式与方法',case:'贯穿例题'};
+const navNames={class:'动画课堂',home:'学习总览',map:'知识图谱',lab:'互动实验',chapter:'章节学习',lesson:'章节学习',quiz:'随堂自测',train:'随堂自测',practice:'随堂自测',exam:'历年真题',paper:'历年真题',examq:'历年真题',saved:'错题与收藏',library:'资料库',progress:'学习记录',scope:'考点清单',recall:'闭卷回忆',formula:'公式与方法',case:'贯穿例题'};
 function side(){
  let active=navNames[route]||'学习总览',chapter=route==='lesson'?ls(args[0])?.ch:route==='chapter'?+args[0]:null;
  const item=(to,ic,title,count='')=>A(to,I(ic,19)+`<span>${title}</span>${count?`<small>${count}</small>`:''}`,'navlink '+(active===title?'active':''),active===title?'aria-current="page"':'')
  let n=nRead(),total=LS.length;
  $('#sidebar').innerHTML=`<div class="brandrow">${A('home',logo()+'<b>矩阵理论</b>','brand')}${iconBtn('menu','X','收起菜单','','menu')}</div>
  <nav aria-label="课程导航">
- <div class="navgroup">${item('home','LayoutDashboard','学习总览')}${item('map','Network','知识图谱')}${item('lab','FlaskConical','互动实验')}</div>
+ <div class="navgroup">${item('home','LayoutDashboard','学习总览')}${item('class','PlayCircle','动画课堂')}${item('map','Network','知识图谱')}${item('lab','FlaskConical','互动实验')}</div>
  <div class="navgroup"><h3>章节学习</h3>${CH.map(c=>A('chapter/'+c.id,`<i>${c.id?num(c.id):I('BookOpen',16)}</i><span>${c.name}</span>${nRead(c.id)===byCh(c.id).length?I('Check',14):''}`,'navlink chlink ch'+c.id+(chapter===c.id?' active':''),chapter===c.id?'aria-current="page"':'')).join('')}</div>
  <div class="navgroup"><h3>复习与检测</h3>${item('scope','ClipboardCheck','考点清单')}${item('formula','SquareFunction','公式与方法')}${item('recall','PanelsTopLeft','闭卷回忆')}${item('quiz','ListChecks','随堂自测')}${item('exam','ScrollText','历年真题')}${item('saved','Bookmark','错题与收藏',wrongIds().length)}${item('library','LibraryBig','资料库')}</div>
  </nav><footer>${A('progress',`<div class="spread"><b>${I('ChartNoAxesColumn',17)}学习记录</b><span>${pct(n,total)}%</span></div>${bar(n,total)}<div class="caption">已读 ${n} / ${total} 节</div>`,'sideprogress'+(route==='progress'?' active':''))}</footer>`
@@ -85,15 +85,15 @@ function home(){
  return `<section class="hero">
  <div class="hero-copy"><div class="eyetag"><span class="line"></span>北航矩阵理论与应用 Ⅰ　·　2026 年课程复习</div>
  <h1>从线性空间<br class="tight">到矩阵函数</h1>
- <p>从基与坐标出发，逐节读懂定义和推导，跟着例题演算，再用真题检验。</p>
- <div class="actions">${A(resumeStudy(next),I(resume?'BookOpenCheck':'BookOpen',18)+(resume?'继续学习':'开始第一章'),'btn primary')}${A('quiz/diag',I('ListChecks',18)+'入门自测','btn light')}</div>${resume?`<small class="resumenote">${S.last===next.id?'接着读':'下一节'} · ${next.title}</small>`:''}</div>
+ <p>跟着动画看向量如何移动、空间怎样变形，再动手推导，用真题检验。</p>
+ <div class="actions">${A(resumeStudy(next),I(resume?'BookOpenCheck':'BookOpen',18)+(resume?'继续学习':'开始第一章'),'btn primary')}${A('class',I('PlayCircle',18)+'动画课堂','btn light')}</div>${resume?`<small class="resumenote">${S.last===next.id?'接着读':'下一节'} · ${next.title}</small>`:''}</div>
  <div class="hero-art" id="heroArt">${coverArt()}</div></section>
  ${section('章节路线',A('map',I('Network',17)+'查看知识图谱','textlink'))}
  <div class="chapcards">${CH.slice(1).map(chapterCard).join('')}</div>
  ${homeLearning()}
  ${storyBar()}
  ${section('复习工具',A('library/source',I('LibraryBig',16)+'资料与来源','textlink'))}
- <div class="quickgrid">${[['case','Route','一题串联四章','从一次投影推到矩阵指数'],['formula','SquareFunction','公式与方法','按题型选方法，按条件查公式'],['exam','ScrollText','历年真题','2023–2025 年 · 59 题']].map(([r,ic,t,d])=>A(r,`<i>${I(ic,23)}</i><div><h3>${t}</h3><p>${d}</p></div>`,'quick')).join('')}</div>
+ <div class="quickgrid">${[['quiz/diag','ListChecks','入门自测','用 12 道题定位薄弱环节'],['case','Route','一题串联四章','从一次投影推到矩阵指数'],['formula','SquareFunction','公式与方法','按题型选方法，按条件查公式'],['exam','ScrollText','历年真题','2023–2025 年 · 59 题']].map(([r,ic,t,d])=>A(r,`<i>${I(ic,23)}</i><div><h3>${t}</h3><p>${d}</p></div>`,'quick')).join('')}</div>
  <div class="homefoot">${I('BookOpenText',17)}<span>乘法或消元还不熟悉？</span> ${A('chapter/0','回顾预备知识','textlink')}</div>${sourcesFooter()}`
 }
 function chapterCard(c){
@@ -102,6 +102,7 @@ function chapterCard(c){
  <div class="chapcopy"><h3>${c.name}</h3><p>${c.desc}</p><div class="spread"><small>${arr.length} 节 · ${UNIT.filter(u=>u.ch===c.id&&!u.example).length} 个知识点</small><small>已读 ${read}/${arr.length}</small></div>${bar(read,arr.length)}</div>`,'chapter-card ch'+c.id)
 }
 function render(keep=false){
+ classroom.leave();
  const old=window.scrollY;
  clearInterval(clockId);closeMod();document.body.classList.remove('show-nav')
  try{[route,...args]=nowPath().split('/')}catch{route='home';args=[]}
@@ -111,6 +112,7 @@ function render(keep=false){
  try{
  switch(route){
  case 'home':html=home();break;
+ case 'class':html=classroom.page(args[0],args[1]);break;
  case 'chapter':html=chapterPage(+args[0]);break;
  case 'lesson':html=lessonPage(args[0]);break;
  case 'case':html=casePage();break;
@@ -135,6 +137,7 @@ function render(keep=false){
  let pageTitle=route==='lesson'?ls(args[0]).title:route==='chapter'?CH[args[0]].name:navNames[route];
  document.title=pageTitle+' · 矩阵理论';
  $('#content').innerHTML=html;$('#content').className='page-'+route;
+ if(route==='class'){classroom.mount();const title=$('#content h1');if(title)document.title=title.textContent+' · 动画课堂 · 矩阵理论'}
  if($('#mixRange'))updateStoryArt()
  if($('#recCh'))recFilter();
  if($('#labRoot'))mountLab();
@@ -779,7 +782,7 @@ function chapterPage(c){
  <section>${section('章节目录' ,`<small>已读 ${n.read} / ${list.length}　自测通过 ${n.pass} 节</small>`)}
  <div class="card grouped">${ch.secs.map((name,j)=>{
  let s=c+'.'+(j+1),items=list.filter(l=>l.sec===s);
- return `<div class="secgroup"><h3><span>${s}</span>${name}</h3>${items.map(l=>A('lesson/'+l.id,`${stateIcon(l)}<span><b>${l.title}</b><small>${M(l.why)}</small>${rowFacts(l)}</span><div class="tailmeta">${l.lab!=='0'?I('FlaskConical',16):''}${S.marked[l.id]?I('Bookmark',16):''}<small>${unitFor(l).length} 篇详解 · ${l.tests.length} 题自测</small></div>`,'lessrow')).join('')}</div>`
+ return `<div class="secgroup"><h3><span>${s}</span>${name}${A('class/'+s,I('PlayCircle',16)+'动画课','textlink mc-enter')}</h3>${items.map(l=>A('lesson/'+l.id,`${stateIcon(l)}<span><b>${l.title}</b><small>${M(l.why)}</small>${rowFacts(l)}</span><div class="tailmeta">${l.lab!=='0'?I('FlaskConical',16):''}${S.marked[l.id]?I('Bookmark',16):''}<small>${unitFor(l).length} 篇详解 · ${l.tests.length} 题自测</small></div>`,'lessrow')).join('')}</div>`
  }).join('')}</div></section>
  <aside class="rightcol"><div class="card rail"><h3>${I('Target')}本章要回答</h3><p>${ch.ask}</p>${A('case',I('Route',16)+'一题串联四章','textlink')}${A('formula/'+c,I('SquareFunction',16)+'本章公式与方法','textlink')}${A('recall/'+c,I('PanelsTopLeft',16)+'本章闭卷回忆','textlink')}</div>
  ${c?`<div class="card rail"><h3>${I('ScrollText')}真题考点</h3><small>三年共 ${examsOf(c).length} 题按本章归类</small>${examList(examsOf(c).slice(-4))}${A('exam/ch'+c,'查看本章全部真题','textlink')}${A('exam/topics/'+topicRows.find(r=>r.ch===c).k,'按考点拆开练习','textlink')}</div>`:''}
@@ -1511,6 +1514,7 @@ let searchPool=null;
 function buildSearch(){
  let pool=[];
  const addEntry=(type,title,sub,to,extra='')=>pool.push({type,title,sub,to,base:normStr(title),keywords:normStr([title,sub,extra].join(' '))})
+ LS.forEach(l=>addEntry('动画课',l.sec+' '+l.title,CH[l.ch].name+' · 分步动画与考点练习',classroom.path(l),'动画课堂 '+CH[l.ch].secs[l.sec.split('.')[1]-1]+' '+l.tags+' '+window.MATRIX_TALKS[l.id].map(s=>s.title).join(' ')))
  LS.forEach(l=>addEntry('小节',l.title,l.sec+' · '+CH[l.ch].name,'lesson/'+l.id,[l.tags,l.why,l.feel,l.entry.stem,l.entry.why,l.formula,...l.expl,l.ex,l.risk].join(' ')))
  STORY.forEach(s=>addEntry('串讲',s.title,chName(s.ch)+' · 两杯水的 30 个问题','case/mix/'+s.ch+'/'+s.id,[...s.body,s.stem,s.solution].join(' ')))
  TERMS.forEach(t=>addEntry('符号',t.sig+'　'+t.name,t.group+' · '+ls(t.lid).title,'library/term/'+t.id,t.explain+' '+symbolKey(t.sig)))
@@ -1535,7 +1539,7 @@ function displaySearch(){
  const term=$('#searchField').value.trim(),k=normStr(term),words=term.split(/\s+/g).map(normStr).filter(Boolean);
  const pool=searchPool.filter(r=>words.every(w=>r.keywords.includes(w))).sort((a,b)=>Number(b.base.includes(k))-Number(a.base.includes(k)));
  if(!k){$('#searchOut').innerHTML=`<div class="searchwelcome">${I('Command',19)}<p>可检索 ${LS.length} 节中的 ${UNIT.length} 篇详解、${LAB.length} 个实验、${EX.length} 道真题、${DR.length} 条习题，以及原资料中可提取的文字。<br>用空格组合关键词，例如「2024 矩阵指数」。</p></div>`;return}
- let html=['小节','符号','知识详解','例题演算','考点讲解','串讲','真题','习题','实验','笔记正文','原页'].map(t=>{
+ let html=['动画课','小节','符号','知识详解','例题演算','考点讲解','串讲','真题','习题','实验','笔记正文','原页'].map(t=>{
  let arr=pool.filter(r=>r.type===t);
  if(!arr.length)return ''
  return `<section class="sresult"><h3>${t} <small>${arr.length}</small></h3>${(t==='原页'?arr.slice(0,180):arr).map(r=>{
@@ -2007,7 +2011,7 @@ function lessonPage(id){
  let realLinks=`<div class="examfacts"><span>${I('CalendarDays',16)}2023–2025</span><p>${handleExam}</p>${related.length?`<div class="examchips">${related.map(q=>workLink('in'+q.id,label(q)+' '+q.topic,'examtag')).join('')}</div>`:''}</div>`
  return `<div class="ch${l.ch} lesson-deep">
  <div class="lesson-head"><div class="spread"><span class="eyetag">${A('chapter/'+l.ch,chName(l.ch)+' · '+c.name)}<span class="sep">/</span>${l.sec} ${c.secs[l.sec.split('.')[1]-1]}</span><div class="inline">${saveBtn(id,true)}${iconBtn('note','NotebookPen','添加笔记',id)}${iconBtn('print','Printer','打印本节')}</div></div>
- <h1>${l.title}</h1><div class="lessonCounts">${workLink(parts[0].id,I('BookOpenText',16)+'阅读正文','lCount enter-text')}${counts.filter(([a,b,n])=>n).map(([t,ic,n,label])=>workLink(t,I(ic,16)+`<span>${n} ${label==='知识点'?'个':'道'}${label}</span>`,'lCount')).join('')}${lab?workLink('experiment',I('FlaskConical',16)+'互动实验','lCount'):''}${A('recall/'+id,I('PanelsTopLeft',16)+'闭卷回忆','learnJump lCount rec-jump')}</div></div>
+ <h1>${l.title}</h1><div class="lessonCounts">${A(classroom.path(l),I('PlayCircle',17)+'看动画讲解','learnJump lCount enter-text')}${workLink(parts[0].id,I('BookOpenText',16)+'阅读正文','lCount enter-text')}${counts.filter(([a,b,n])=>n).map(([t,ic,n,label])=>workLink(t,I(ic,16)+`<span>${n} ${label==='知识点'?'个':'道'}${label}</span>`,'lCount')).join('')}${lab?workLink('experiment',I('FlaskConical',16)+'互动实验','lCount'):''}${A('recall/'+id,I('PanelsTopLeft',16)+'闭卷回忆','learnJump lCount rec-jump')}</div></div>
  <div class="mobile-contents">${B('unitMenu',I('ListTree',18)+'本节目录','textlink')}${termButton(l)}${workLink(parts[0].id,'正文')}${workLink('examway','考点')}${workLink('check','自测')}${workLink('finish','完成')}</div>
  <div class="twocol learning">
  <article class="contentcol">
@@ -2095,7 +2099,7 @@ function scopeLesson(l){
  ${row('知识点',known.map(scopeUnit).join(''))}${row('例题',worked.map(scopeUnit).join(''))}
  ${row('考法',units.filter(u=>u.anchor==='examway').map(scopeUnit).join(''))}
  ${currentScope==='review'?'':row('真题',related.map(q=>A('lesson/'+l.id+'/in'+q.id,label(q)+' · '+q.topic+(q.links[0]!==l.id?'（关联）':''),'sc-unit')).join('')||'<small>所给试卷暂未对应到本节</small>')}
- <div class="sc-tools">${A('lesson/'+l.id+'/check',I('ListChecks',16)+'自测 '+l.tests.filter(q=>rec(q.id)?.ok).length+' / '+l.tests.length,'textlink')}${A('recall/'+l.id,'闭卷回忆','textlink')}${dl.length?A('lesson/'+l.id+'/drillwork','笔记习题 '+dl.length+' 条','textlink'):''}${l.lab!=='0'?A('lesson/'+l.id+'/experiment','互动实验','textlink'):''}</div></article>`
+ <div class="sc-tools">${A(classroom.path(l),I('PlayCircle',16)+'动画讲解','textlink')}${A('lesson/'+l.id+'/check',I('ListChecks',16)+'自测 '+l.tests.filter(q=>rec(q.id)?.ok).length+' / '+l.tests.length,'textlink')}${A('recall/'+l.id,'闭卷回忆','textlink')}${dl.length?A('lesson/'+l.id+'/drillwork','笔记习题 '+dl.length+' 条','textlink'):''}${l.lab!=='0'?A('lesson/'+l.id+'/experiment','互动实验','textlink'):''}</div></article>`
 }
 function quickLevel(k,l){
  const u=unitBy(k+l.id)
@@ -2119,7 +2123,7 @@ function questionAnchor(q,back){
  let el=document.getElementById(q.target);if(!el)return
  $$('.reading-return').forEach(n=>n.remove())
  let n=ls(q.lesson).tests.indexOf(q)+1
- let go=back==='practice'?A('practice',I('Undo2',16)+'回到练习','textlink'):back==='saved'?A('saved',I('Undo2',16)+'回到错题','textlink'):B('qBack',I('Undo2',16)+'回到第 '+n+' 题','textlink',q.id)
+ let go=back==='class'?A(classroom.path(ls(q.lesson)),I('Undo2',16)+'回到动画课堂','textlink'):back==='practice'?A('practice',I('Undo2',16)+'回到练习','textlink'):back==='saved'?A('saved',I('Undo2',16)+'回到错题','textlink'):B('qBack',I('Undo2',16)+'回到第 '+n+' 题','textlink',q.id)
  let tip=`<div class="reading-return"><span>${I('Target',17)}随堂自测 · 第 ${n} 题</span>${go}</div>`
  el.insertAdjacentHTML('afterbegin',tip);el.insertAdjacentHTML('beforeend',tip)
 }
@@ -2290,7 +2294,7 @@ function act(a,v,b,e){
   case 'note':scrollToId('lesson-note',true);return;
   case 'scroll':scrollToId(v);return;
   case 'learnJump':jumpLearn(v);return;
-  case 'qRead':{let q=qBy(v);if(q){questionAnchor(q,'lesson');jumpLearn(q.target)}return}
+  case 'qRead':{let q=qBy(v);if(q&&route==='class'){goto(reviewPath(q,'class'));return}if(q){questionAnchor(q,'lesson');jumpLearn(q.target)}return}
   case 'qBack':{let q=qBy(v);if(q){$$('.reading-return').forEach(n=>n.remove());jumpLearn('q'+q.id)}return}
   case 'master':changeMaster(v,b);return;
   case 'holdWork':holdWork(b);return;
@@ -2400,5 +2404,7 @@ function publicExtras(){
  }).join('')}</div><p class="helpnote">这五份补充资料不计入网页题库和得分。${offline()?'打开补充资料或访问 GitHub 需要联网，六份核心资料已随单文件保存。':''}</p>`
 }
 
+const classFrame=window.createMatrixBoard({LabDefs,labDefaults,plot,artLab,labBox,labTable,add,mul,arrow,line,txt,dot,poly,plane,range,sample,dash,dim,ink,blue,aqua,orange,lilac,quiet,round,turn,trig,deg,textAt});
+const classroom=window.createClassroom({LS,CH,EX,frame:classFrame,I,A,M,P,tex,esc,unitFor,unitLink,steps,examInside,microQuestion,lessonScore,getState:()=>S,save,fitMath});
 boot();
 })();

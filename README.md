@@ -2,9 +2,29 @@
 
 **资料汇总与考点、往年题梳理**
 
-[打开交互学习手册](https://ziquanww.github.io/BUAA-2026-Matrix-Theory/) · [章节知识图谱](https://ziquanww.github.io/BUAA-2026-Matrix-Theory/#map) · [考点清单](https://ziquanww.github.io/BUAA-2026-Matrix-Theory/#scope) · [59 道往年题索引](./往年题索引.md) · [资料与来源](https://ziquanww.github.io/BUAA-2026-Matrix-Theory/#library/source)
+[打开交互学习手册](https://ziquanww.github.io/BUAA-2026-Matrix-Theory/) · [动画课堂](https://ziquanww.github.io/BUAA-2026-Matrix-Theory/#class) · [章节知识图谱](https://ziquanww.github.io/BUAA-2026-Matrix-Theory/#map) · [考点清单](https://ziquanww.github.io/BUAA-2026-Matrix-Theory/#scope) · [59 道往年题索引](./往年题索引.md) · [资料与来源](https://ziquanww.github.io/BUAA-2026-Matrix-Theory/#library/source)
 
 这份手册供北航矩阵理论课程学习与期末复习使用。网页按 [2026 年课程 PPT](./PPT/) 的四章顺序编排，复习笔记、往年试卷及部分参考解析来自 [taotaoboom/buaa-matrix-theory](https://github.com/taotaoboom/buaa-matrix-theory)。每节可直接阅读概念、推导、反例与分步解答，做题时无需来回翻课件。
+
+## 跟着动画学一节课
+
+[动画课堂](https://ziquanww.github.io/BUAA-2026-Matrix-Theory/#class) 按原课件的编号组织四章 27 节课，另有 3 节预备知识。67 段动画包含 201 个讲解步骤和 67 道自编看图预测题。每段约 36 秒，开朗读后会等当前步骤读完。可以先看几何变化，再看公式和解题条件，最后做预测题。
+
+| 想弄清的问题 | 打开课堂后观察什么 |
+| --- | --- |
+| [1.1 新运算的零向量](https://ziquanww.github.io/BUAA-2026-Matrix-Theory/#class/1.1/101) | 对数坐标走到 0 时，下方正数为什么回到 1 |
+| [1.6 正交投影](https://ziquanww.github.io/BUAA-2026-Matrix-Theory/#class/1.6/113) | 候选点越过垂足时，距离平方多出的那一项怎么变 |
+| [2.3 换基](https://ziquanww.github.io/BUAA-2026-Matrix-Theory/#class/2.3/206) | 先读输入坐标，再执行变换，最后换回输出坐标 |
+| [2.4 特征方向](https://ziquanww.github.io/BUAA-2026-Matrix-Theory/#class/2.4/208) | 哪些方向变换前后共线，何时箭头会反向 |
+| [2.5 旋转与反射](https://ziquanww.github.io/BUAA-2026-Matrix-Theory/#class/2.5/212) | 两种方法都能消零，辅助向量的方向为什么不同 |
+| [3.8 Jordan 块](https://ziquanww.github.io/BUAA-2026-Matrix-Theory/#class/3.8/318) | 每一步新归零的点与块的长度有什么关系 |
+| [3.9 奇异值分解](https://ziquanww.github.io/BUAA-2026-Matrix-Theory/#class/3.9/320) | 跟着两个标记点看单位圆经历旋转、伸缩和再旋转 |
+| [4.5 盖尔圆盘](https://ziquanww.github.io/BUAA-2026-Matrix-Theory/#class/4.5/409) | 相似缩放如何改变半径，而不改变特征根 |
+| [4.7 矩阵指数](https://ziquanww.github.io/BUAA-2026-Matrix-Theory/#class/4.7/416) | 沿三阶链走两步，理解右上角的二次项和阶乘 |
+
+点击「播放」，可拖动时间轴、调速或勾选「本节连播」。焦点在播放器按钮与输入框之外时，空格可暂停或继续，左右方向键切换步骤。浏览器检测到本机普通话语音时才会出现「朗读」。动画进度单独记录，预测题不计分。
+
+在动画下方的「考点精讲」逐步做自编练习。「知识与例题」可一行行展开推导，「随堂自测」与原讲义共用作答记录。真题只显示原题库已有的关联，未收录的考法不会标作真题。
 
 ## 怎么用这份手册复习
 
